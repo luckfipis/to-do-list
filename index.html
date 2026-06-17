@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — lista de tarefas com persistência local, filtros e dark mode.">
+  <title>TaskFlow | Lista de Tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <div class="app">
+    <header class="app__header">
+      <div class="app__title-row">
+        <h1 class="app__title">
+          <span class="app__icon">✓</span>
+          Task<span class="highlight">Flow</span>
+        </h1>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <span class="theme-toggle__icon" id="themeIcon">🌙</span>
+        </button>
+      </div>
+      <p class="app__subtitle">Organize seu dia, uma tarefa por vez.</p>
+    </header>
+
+    <main class="app__main">
+      <!-- Formulário de nova tarefa -->
+      <form class="task-form" id="taskForm" novalidate>
+        <input
+          type="text"
+          id="taskInput"
+          class="task-form__input"
+          placeholder="O que você precisa fazer?"
+          maxlength="120"
+          autocomplete="off"
+        >
+        <select id="taskPriority" class="task-form__priority" aria-label="Prioridade da tarefa">
+          <option value="low">Baixa</option>
+          <option value="medium" selected>Média</option>
+          <option value="high">Alta</option>
+        </select>
+        <button type="submit" class="task-form__submit" aria-label="Adicionar tarefa">
+          <span>＋</span> Adicionar
+        </button>
+      </form>
+      <p class="task-form__error" id="formError"></p>
+
+      <!-- Resumo e progresso -->
+      <div class="summary">
+        <div class="summary__progress">
+          <div class="summary__progress-bar" id="progressBar"></div>
+        </div>
+        <span class="summary__text" id="summaryText">Nenhuma tarefa ainda</span>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters" role="tablist" aria-label="Filtrar tarefas">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+          Todas <span class="filter-count" id="countAll">0</span>
+        </button>
+        <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">
+          Ativas <span class="filter-count" id="countActive">0</span>
+        </button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+          Concluídas <span class="filter-count" id="countCompleted">0</span>
+        </button>
+      </div>
+
+      <!-- Lista de tarefas -->
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+
+      <!-- Estado vazio -->
+      <div class="empty-state" id="emptyState">
+        <span class="empty-state__icon">📋</span>
+        <p class="empty-state__text">Sua lista está vazia.</p>
+        <p class="empty-state__subtext">Adicione uma tarefa para começar.</p>
+      </div>
+
+      <!-- Ações em massa -->
+      <div class="bulk-actions" id="bulkActions">
+        <button class="bulk-actions__btn" id="clearCompletedBtn">
+          🗑️ Limpar concluídas
+        </button>
+        <span class="bulk-actions__hint">Arraste <span class="drag-icon">⠿</span> para reordenar</span>
+      </div>
+    </main>
+
+    <footer class="app__footer">
+      <p>Seus dados ficam salvos só no seu navegador (LocalStorage).</p>
+    </footer>
+  </div>
+
+  <!-- Template de item de tarefa (clonado via JS) -->
+  <template id="taskItemTemplate">
+    <li class="task-item" draggable="true">
+      <button class="task-item__drag" aria-label="Reordenar tarefa">⠿</button>
+      <button class="task-item__checkbox" aria-label="Marcar como concluída"></button>
+      <div class="task-item__content">
+        <span class="task-item__text"></span>
+        <input type="text" class="task-item__edit-input" maxlength="120">
+      </div>
+      <span class="task-item__priority"></span>
+      <div class="task-item__actions">
+        <button class="task-item__action task-item__edit" aria-label="Editar tarefa">✏️</button>
+        <button class="task-item__action task-item__delete" aria-label="Excluir tarefa">🗑️</button>
+      </div>
+    </li>
+  </template>
+
+  <!-- Toast de notificação -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
