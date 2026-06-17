@@ -8,7 +8,7 @@ Aplicação de lista de tarefas desenvolvida com **JavaScript puro (Vanilla JS)*
 
 ## 🔗 Demo
 
-> [Adicione aqui o link após o deploy (GitHub Pages/Vercel/Netlify)](https://luckfipis.github.io/to-do-list/).
+> https://luckfipis.github.io/to-do-list/
 
 ## ✨ Funcionalidades
 
